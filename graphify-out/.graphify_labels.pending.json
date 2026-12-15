@@ -1,0 +1,23 @@
+{
+  "0": "imap.ts",
+  "1": "SettingsDrawer.tsx",
+  "2": "MessageReader.tsx",
+  "3": "client/package.json",
+  "4": "server/package.json",
+  "5": "App.tsx",
+  "6": "compilerOptions",
+  "7": "compilerOptions",
+  "8": "MailError",
+  "9": "RightSidebar.tsx",
+  "10": "webmail/package.json",
+  "11": "Boîte mail (webmail)",
+  "12": "EmptyState.tsx",
+  "13": "ref_file",
+  "14": "tailwindcss",
+  "15": "postcss.config.js",
+  "16": "vite-env.d.ts",
+  "17": "AGENTS.md",
+  "18": "types/index.ts",
+  "19": "meetingDetect.ts",
+  "20": "MessageItem.tsx"
+}

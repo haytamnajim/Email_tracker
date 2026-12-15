@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="350" viewBox="0 0 1280 350" role="img" aria-label="Projects card  Sample data">
+    <rect width="1280" height="350" fill="#FBF3EC" stroke="#EAD3CC" rx="4"/>
+    <g transform="translate(40, 30)">
+      <text x=0 y=0 font-family="JetBrains Mono" font-size=14 fill=#1E0B0C>Projects</text>
+      <g transform="translate(0, 20)" style="animation-delay:0s">
+          <rect width="550" height="50" fill="#FBF3EC" stroke="#EAD3CC" rx="2"/>
+          <text x=20 y=25 font-family="JetBrains Mono" font-size=12 fill=#1E0B0C>Email-Tacker</text>
+          <text x=180 y=25 font-family="JetBrains Mono" font-size=11 fill=#7A5E5A>Track email opens and engagement with analytics</text>
+          <circle cx=380 cy=28 r=4 fill="#E1141A" />
+          <text x=400 y=25 font-family="JetBrains Mono" font-size=10 fill=#7A5E5A>TypeScript</text>
+          <text x=540 y=25 font-family="JetBrains Mono" font-size=10 fill=#7A5E5A>Node.js, Email, Analytics</text>
+        </g><g transform="translate(0, 90)" style="animation-delay:0.2s">
+          <rect width="550" height="50" fill="#FBF3EC" stroke="#EAD3CC" rx="2"/>
+          <text x=20 y=25 font-family="JetBrains Mono" font-size=12 fill=#1E0B0C>GitHub Profile Builder</text>
+          <text x=180 y=25 font-family="JetBrains Mono" font-size=11 fill=#7A5E5A>Animated contribution-square profile generator</text>
+          <circle cx=380 cy=28 r=4 fill="#E1141A" />
+          <text x=400 y=25 font-family="JetBrains Mono" font-size=10 fill=#7A5E5A>React</text>
+          <text x=540 y=25 font-family="JetBrains Mono" font-size=10 fill=#7A5E5A>SVG, Animation, GitHub</text>
+        </g><g transform="translate(0, 160)" style="animation-delay:0.4s">
+          <rect width="550" height="50" fill="#FBF3EC" stroke="#EAD3CC" rx="2"/>
+          <text x=20 y=25 font-family="JetBrains Mono" font-size=12 fill=#1E0B0C>Email Tracker Pro</text>
+          <text x=180 y=25 font-family="JetBrains Mono" font-size=11 fill=#7A5E5A>Advanced email tracking with open/snooze/batch features</text>
+          <circle cx=380 cy=28 r=4 fill="#E1141A" />
+          <text x=400 y=25 font-family="JetBrains Mono" font-size=10 fill=#7A5E5A>Node.js</text>
+          <text x=540 y=25 font-family="JetBrains Mono" font-size=10 fill=#7A5E5A>React, Node.js, Analytics</text>
+        </g><g transform="translate(0, 230)" style="animation-delay:0.6000000000000001s">
+          <rect width="550" height="50" fill="#FBF3EC" stroke="#EAD3CC" rx="2"/>
+          <text x=20 y=25 font-family="JetBrains Mono" font-size=12 fill=#1E0B0C>AI Automation Studio</text>
+          <text x=180 y=25 font-family="JetBrains Mono" font-size=11 fill=#7A5E5A>Tools for AI workflow automation and LLM integration</text>
+          <circle cx=380 cy=28 r=4 fill="#E1141A" />
+          <text x=400 y=25 font-family="JetBrains Mono" font-size=10 fill=#7A5E5A>Laravel</text>
+          <text x=540 y=25 font-family="JetBrains Mono" font-size=10 fill=#7A5E5A>Python, OpenAI, Automation</text>
+        </g>
+    </g>
+  </svg>

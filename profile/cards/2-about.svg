@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="250" viewBox="0 0 1280 250" role="img" aria-label="About card  Sample data">
+    <rect width="630" height="250" fill="#FBF3EC" stroke="#EAD3CC" rx="4" />
+    <g transform="translate(30, 30)">
+      // Simplified git graph - horizontal lines representing commits
+      <line x1="0" y1="0" x2="500" y2="0" stroke="#7A5E5A" stroke-width="1" />
+      <line x1="0" y1="20" x2="480" y2="20" stroke="#7A5E5A" stroke-width="1" />
+      <line x1="0" y1="40" x2="460" y2="40" stroke="#7A5E5A" stroke-width="1" />
+      <line x1="0" y1="60" x2="440" y2="60" stroke="#7A5E5A" stroke-width="1" />
+    </g>
+    <text x=30 y=20 font-family="JetBrains Mono" font-size=12 fill=#1E0B0C>Recent commit activity</text>
+  </svg>

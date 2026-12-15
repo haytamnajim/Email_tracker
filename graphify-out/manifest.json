@@ -1,0 +1,440 @@
+{
+  "webmail/client/package.json": {
+    "mtime": 1792443074.561243,
+    "seen": 1792782211.3708334,
+    "ast_hash": "cabb803216ac9041e0739fad3b5529ac",
+    "semantic_hash": "cabb803216ac9041e0739fad3b5529ac"
+  },
+  "webmail/client/postcss.config.js": {
+    "mtime": 1792082561.0939212,
+    "seen": 1792782211.370843,
+    "ast_hash": "c735540bb63936a123bc867d950c9f69",
+    "semantic_hash": "c735540bb63936a123bc867d950c9f69"
+  },
+  "webmail/client/src/App.tsx": {
+    "mtime": 1794177643.542595,
+    "seen": 1794177984.6923509,
+    "ast_hash": "e28120fe2708ecb29b0c144bd68c7163",
+    "semantic_hash": ""
+  },
+  "webmail/client/src/api/index.ts": {
+    "mtime": 1794177506.8438563,
+    "seen": 1794177984.692362,
+    "ast_hash": "dcec9d2682c3ddb6641d41b2919d8703",
+    "semantic_hash": ""
+  },
+  "webmail/client/src/components/CategoryTabs.tsx": {
+    "mtime": 1792607407.1166356,
+    "seen": 1792782211.370852,
+    "ast_hash": "ebe00a8570998cc886a38e37e57b1d5d",
+    "semantic_hash": "ebe00a8570998cc886a38e37e57b1d5d"
+  },
+  "webmail/client/src/components/ComposeModal.tsx": {
+    "mtime": 1794171824.4687607,
+    "seen": 1794172116.3783424,
+    "ast_hash": "b43af30307a9dc36a0f9ba0b6e69fd2f",
+    "semantic_hash": ""
+  },
+  "webmail/client/src/components/EmptyState.tsx": {
+    "mtime": 1792183273.9639065,
+    "seen": 1792782211.3708572,
+    "ast_hash": "30d4fedb1f017104626c16b4bd92baa0",
+    "semantic_hash": "30d4fedb1f017104626c16b4bd92baa0"
+  },
+  "webmail/client/src/components/ErrorState.tsx": {
+    "mtime": 1792183273.9639065,
+    "seen": 1792782211.3708596,
+    "ast_hash": "85d5b38de9d109db0e1f33601cf7dd6e",
+    "semantic_hash": "85d5b38de9d109db0e1f33601cf7dd6e"
+  },
+  "webmail/client/src/components/FilterBar.tsx": {
+    "mtime": 1792783238.221803,
+    "seen": 1792785598.2953484,
+    "ast_hash": "fa075db8b9f29f5b7b1c7d5b24242aae",
+    "semantic_hash": ""
+  },
+  "webmail/client/src/components/GmailLogo.tsx": {
+    "mtime": 1792606238.4327087,
+    "seen": 1792782211.370864,
+    "ast_hash": "37a0ca639c8be951672b5795ce457eab",
+    "semantic_hash": "37a0ca639c8be951672b5795ce457eab"
+  },
+  "webmail/client/src/components/Header.tsx": {
+    "mtime": 1792788246.1827264,
+    "seen": 1793042615.6916966,
+    "ast_hash": "d2677c227d22d500789e6e774b22c2b1",
+    "semantic_hash": ""
+  },
+  "webmail/client/src/components/MessageItem.tsx": {
+    "mtime": 1793916004.63797,
+    "seen": 1793916733.1890457,
+    "ast_hash": "e6a1798fc730ad9f527cfa92d42f14ea",
+    "semantic_hash": ""
+  },
+  "webmail/client/src/components/MessageList.tsx": {
+    "mtime": 1792783207.7366438,
+    "seen": 1792785598.295365,
+    "ast_hash": "9875c0b70e8429fd32459cd4bb5d2ee2",
+    "semantic_hash": ""
+  },
+  "webmail/client/src/components/MessageReader.tsx": {
+    "mtime": 1794232134.4274666,
+    "seen": 1797376071.3916454,
+    "ast_hash": "eddd20025f292279ee0eebef75982fb3",
+    "semantic_hash": ""
+  },
+  "webmail/client/src/components/N8nReplyModal.tsx": {
+    "mtime": 1792786643.910509,
+    "seen": 1793042615.6917093,
+    "ast_hash": "428757e640bfeb77ab109cbc08bc2146",
+    "semantic_hash": ""
+  },
+  "webmail/client/src/components/NewEmailsBanner.tsx": {
+    "mtime": 1793885375.36289,
+    "seen": 1793885450.2106476,
+    "ast_hash": "3dccd290b8b50c57a6649e077b297526",
+    "semantic_hash": ""
+  },
+  "webmail/client/src/components/RightSidebar.tsx": {
+    "mtime": 1794173295.2468705,
+    "seen": 1794173930.8343794,
+    "ast_hash": "20a489eed14e3215338d2f5bf410112b",
+    "semantic_hash": ""
+  },
+  "webmail/client/src/components/SearchBar.tsx": {
+    "mtime": 1792183161.231002,
+    "seen": 1792782211.3708806,
+    "ast_hash": "2a964938139641743ee8d558af7df822",
+    "semantic_hash": "2a964938139641743ee8d558af7df822"
+  },
+  "webmail/client/src/components/SettingsDrawer.tsx": {
+    "mtime": 1792853228.6512766,
+    "seen": 1793042615.6917288,
+    "ast_hash": "c53b5cfb3b789e5d65d63d6a1d6b1325",
+    "semantic_hash": ""
+  },
+  "webmail/client/src/components/ShortcutsModal.tsx": {
+    "mtime": 1792784402.9590526,
+    "seen": 1792785598.2953925,
+    "ast_hash": "42713cd84c9a1d432628725683a4e484",
+    "semantic_hash": ""
+  },
+  "webmail/client/src/components/Sidebar.tsx": {
+    "mtime": 1793916405.3375566,
+    "seen": 1793916733.1890733,
+    "ast_hash": "3aa68a1fd5e08c43de444d113fcaa826",
+    "semantic_hash": ""
+  },
+  "webmail/client/src/components/Skeleton.tsx": {
+    "mtime": 1792183292.3456705,
+    "seen": 1792782211.3708882,
+    "ast_hash": "6325d3583a162e28cfcb0bf358074e91",
+    "semantic_hash": "6325d3583a162e28cfcb0bf358074e91"
+  },
+  "webmail/client/src/components/ThemeToggle.tsx": {
+    "mtime": 1792183244.3753407,
+    "seen": 1792782211.3708904,
+    "ast_hash": "52d916070415f54e9036141c81905ea9",
+    "semantic_hash": "52d916070415f54e9036141c81905ea9"
+  },
+  "webmail/client/src/components/Toast.tsx": {
+    "mtime": 1792787638.3863225,
+    "seen": 1793042615.691742,
+    "ast_hash": "65832b614d1ae75a6cecba29997d7814",
+    "semantic_hash": ""
+  },
+  "webmail/client/src/components/TopToolbar.tsx": {
+    "mtime": 1793916033.6041229,
+    "seen": 1793916733.189082,
+    "ast_hash": "a149bed37435d951d06df14f329eaa26",
+    "semantic_hash": ""
+  },
+  "webmail/client/src/hooks/useFolders.ts": {
+    "mtime": 1792084881.434972,
+    "seen": 1792782211.370896,
+    "ast_hash": "a5d0c61ad2f92a0f9c5e21be70cc52e5",
+    "semantic_hash": "a5d0c61ad2f92a0f9c5e21be70cc52e5"
+  },
+  "webmail/client/src/hooks/useMessage.ts": {
+    "mtime": 1792084881.4378533,
+    "seen": 1792782211.3708982,
+    "ast_hash": "95b4048f093f05946851b19ee3351a82",
+    "semantic_hash": "95b4048f093f05946851b19ee3351a82"
+  },
+  "webmail/client/src/hooks/useMessages.ts": {
+    "mtime": 1792846918.2088675,
+    "seen": 1793042615.6917524,
+    "ast_hash": "581720b18b240b65b34e3d7642b9a76e",
+    "semantic_hash": ""
+  },
+  "webmail/client/src/hooks/useTheme.ts": {
+    "mtime": 1792443596.5926404,
+    "seen": 1792782211.3709018,
+    "ast_hash": "660b393df403dbc651adb6ad9622509e",
+    "semantic_hash": "660b393df403dbc651adb6ad9622509e"
+  },
+  "webmail/client/src/main.tsx": {
+    "mtime": 1792082574.002457,
+    "seen": 1792782211.3709035,
+    "ast_hash": "f9dbaaa805b55a9fbdaed3683956606a",
+    "semantic_hash": "f9dbaaa805b55a9fbdaed3683956606a"
+  },
+  "webmail/client/src/types/index.ts": {
+    "mtime": 1794177310.505781,
+    "seen": 1794177984.692965,
+    "ast_hash": "9004a3b28c803062b27ace311d1cb331",
+    "semantic_hash": ""
+  },
+  "webmail/client/src/utils/categories.ts": {
+    "mtime": 1792607381.737521,
+    "seen": 1792782211.3709073,
+    "ast_hash": "e2cb51a5bd4ce8f31a148a6116ca4ec2",
+    "semantic_hash": "e2cb51a5bd4ce8f31a148a6116ca4ec2"
+  },
+  "webmail/client/src/utils/colors.ts": {
+    "mtime": 1792193018.1445405,
+    "seen": 1792782211.3709092,
+    "ast_hash": "8a8943f21380fe92d793a874c87d3f52",
+    "semantic_hash": "8a8943f21380fe92d793a874c87d3f52"
+  },
+  "webmail/client/src/utils/format.ts": {
+    "mtime": 1792084852.884732,
+    "seen": 1792782211.3709111,
+    "ast_hash": "f353f46f8ad47b201b3e8dbb2933604e",
+    "semantic_hash": "f353f46f8ad47b201b3e8dbb2933604e"
+  },
+  "webmail/client/src/utils/html.ts": {
+    "mtime": 1792104145.0605378,
+    "seen": 1792782211.370913,
+    "ast_hash": "c643119aeb361c82911263bbca8b4c7b",
+    "semantic_hash": "c643119aeb361c82911263bbca8b4c7b"
+  },
+  "webmail/client/src/vite-env.d.ts": {
+    "mtime": 1792082573.952607,
+    "seen": 1792782211.3709152,
+    "ast_hash": "0352474ba2918efe13895edbc3780d94",
+    "semantic_hash": "0352474ba2918efe13895edbc3780d94"
+  },
+  "webmail/client/tailwind.config.js": {
+    "mtime": 1792443179.3607473,
+    "seen": 1792782211.370917,
+    "ast_hash": "4dfec52f3ae5b625a1532106e4fbf9e1",
+    "semantic_hash": "4dfec52f3ae5b625a1532106e4fbf9e1"
+  },
+  "webmail/client/tsconfig.json": {
+    "mtime": 1792082561.061177,
+    "seen": 1792782211.370919,
+    "ast_hash": "c050758d914513cd074f3fd2a6db69f2",
+    "semantic_hash": "c050758d914513cd074f3fd2a6db69f2"
+  },
+  "webmail/client/vite.config.ts": {
+    "mtime": 1792082561.07907,
+    "seen": 1792782211.3709207,
+    "ast_hash": "ec5fa84f633efca0b4b1a0067ae4f198",
+    "semantic_hash": "ec5fa84f633efca0b4b1a0067ae4f198"
+  },
+  "webmail/client/vite.config.ts.timestamp-1792183344946-8060a1fd966648.mjs": {
+    "mtime": 1792183344.950541,
+    "seen": 1792782211.3709228,
+    "ast_hash": "686c91be2559df3c6d1c61c0d0cac134",
+    "semantic_hash": "686c91be2559df3c6d1c61c0d0cac134"
+  },
+  "webmail/package.json": {
+    "mtime": 1794173549.565949,
+    "seen": 1794173930.8347557,
+    "ast_hash": "cf261840390d7716565bddca18084e7f",
+    "semantic_hash": ""
+  },
+  "webmail/server/package.json": {
+    "mtime": 1794173600.8203318,
+    "seen": 1794173930.8347666,
+    "ast_hash": "245001c8754ca30dbea5fcc46b95bdb4",
+    "semantic_hash": ""
+  },
+  "webmail/server/src/config.ts": {
+    "mtime": 1794177379.4639556,
+    "seen": 1794177984.693148,
+    "ast_hash": "6f2d074d20139dec3b5628d354cae1f9",
+    "semantic_hash": ""
+  },
+  "webmail/server/src/demoData.ts": {
+    "mtime": 1794177327.9767222,
+    "seen": 1794177984.693156,
+    "ast_hash": "a6e832fccf271ae155b180981b0f135a",
+    "semantic_hash": ""
+  },
+  "webmail/server/src/errors.ts": {
+    "mtime": 1792083954.2833588,
+    "seen": 1792782211.370933,
+    "ast_hash": "f820809b905ebe0f65945f3eb959d55e",
+    "semantic_hash": "f820809b905ebe0f65945f3eb959d55e"
+  },
+  "webmail/server/src/format.ts": {
+    "mtime": 1792083727.9650795,
+    "seen": 1792782211.3709347,
+    "ast_hash": "f7991583a4c48e57b95792f8f88c06a7",
+    "semantic_hash": "f7991583a4c48e57b95792f8f88c06a7"
+  },
+  "webmail/server/src/imap.ts": {
+    "mtime": 1794177310.5566244,
+    "seen": 1794177984.6940641,
+    "ast_hash": "6334a21e174c093334532513afc74b95",
+    "semantic_hash": ""
+  },
+  "webmail/server/src/index.ts": {
+    "mtime": 1794177477.4493916,
+    "seen": 1794177984.6941197,
+    "ast_hash": "96b4ba8818d80fa3df36ff493e10d273",
+    "semantic_hash": ""
+  },
+  "webmail/server/src/routes/folders.ts": {
+    "mtime": 1792083620.4974475,
+    "seen": 1792782211.3709404,
+    "ast_hash": "6447a483e1987bb6392fd2daed242e5a",
+    "semantic_hash": "6447a483e1987bb6392fd2daed242e5a"
+  },
+  "webmail/server/src/routes/messages.ts": {
+    "mtime": 1794177465.5350127,
+    "seen": 1794177984.694177,
+    "ast_hash": "c0dc22f5fbf9e205e037e4bef96c8457",
+    "semantic_hash": ""
+  },
+  "webmail/server/src/routes/n8n.ts": {
+    "mtime": 1797375995.875323,
+    "seen": 1797376071.3917599,
+    "ast_hash": "f7f133ae954ac9e2a3483f6773da1c31",
+    "semantic_hash": ""
+  },
+  "webmail/server/src/service.ts": {
+    "mtime": 1794177421.3212028,
+    "seen": 1794177984.694214,
+    "ast_hash": "dac9f0f4dbeafa328ef3a5e2ab1dbaa0",
+    "semantic_hash": ""
+  },
+  "webmail/server/src/types.ts": {
+    "mtime": 1794177310.4994779,
+    "seen": 1794177984.69423,
+    "ast_hash": "f431e630b385b1da7e0b0957d2c091d7",
+    "semantic_hash": ""
+  },
+  "webmail/server/tsconfig.json": {
+    "mtime": 1792082561.061177,
+    "seen": 1792782211.3709493,
+    "ast_hash": "0db5dadadd95628294be1067541a5e7e",
+    "semantic_hash": "0db5dadadd95628294be1067541a5e7e"
+  },
+  "webmail/client/src/components/SectionHeading.tsx": {
+    "mtime": 1792784357.317831,
+    "seen": 1792785598.2953844,
+    "ast_hash": "ca11dac5f8c93e884543afa0281a9521",
+    "semantic_hash": ""
+  },
+  "webmail/client/src/utils/ripple.ts": {
+    "mtime": 1792783109.0440767,
+    "seen": 1792785598.2954717,
+    "ast_hash": "1685123382f1ad466aae32457d3f6332",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1792782147.3760939,
+    "seen": 1792785598.2955425,
+    "ast_hash": "f36539ecc9af68f33ebd72770ce4a19e",
+    "semantic_hash": ""
+  },
+  "webmail/README.md": {
+    "mtime": 1797375972.737353,
+    "seen": 1797376071.3917775,
+    "ast_hash": "721c928d2061ece40685f36069368b6c",
+    "semantic_hash": ""
+  },
+  "webmail/client/index.html": {
+    "mtime": 1792787080.0230806,
+    "seen": 1793042615.6918354,
+    "ast_hash": "53741ca712108c3594bdd65658b3c7aa",
+    "semantic_hash": ""
+  },
+  "webmail/client/src/components/SendFlight.tsx": {
+    "mtime": 1793043536.3222592,
+    "seen": 1793885450.2106597,
+    "ast_hash": "392b1965c16402fe4a732491112ff077",
+    "semantic_hash": ""
+  },
+  "webmail/server/src/imapFlags.ts": {
+    "mtime": 1794177368.3420358,
+    "seen": 1794177984.694109,
+    "ast_hash": "ad008f6e6bcf902bed8f46c5a608ea8c",
+    "semantic_hash": ""
+  },
+  "webmail/server/src/mailer.ts": {
+    "mtime": 1792848985.1392312,
+    "seen": 1793042615.6918092,
+    "ast_hash": "10f381a5be4c6e3e2a9734b433212f9a",
+    "semantic_hash": ""
+  },
+  "webmail/server/src/routes/flags.ts": {
+    "mtime": 1794177436.790664,
+    "seen": 1794177984.6941497,
+    "ast_hash": "903b9f49dd9afcf0098b28ce8613609f",
+    "semantic_hash": ""
+  },
+  "webmail/server/src/routes/smtp.ts": {
+    "mtime": 1792853053.3114715,
+    "seen": 1793042615.691821,
+    "ast_hash": "e2962661591f4a1325cf634a0a839ad7",
+    "semantic_hash": ""
+  },
+  "webmail/client/src/components/SendButton.tsx": {
+    "mtime": 1793042798.8611953,
+    "seen": 1793043149.2911336,
+    "ast_hash": "8e3bd963325588fec28c15ddd58d05bc",
+    "semantic_hash": ""
+  },
+  "webmail/server/src/meetingDetect.ts": {
+    "mtime": 1793885319.7354956,
+    "seen": 1793885450.2107375,
+    "ast_hash": "8c6a723957dfa2d38ab4b463506caeaa",
+    "semantic_hash": ""
+  },
+  "webmail/client/src/components/FollowupsPanel.tsx": {
+    "mtime": 1793916904.0508018,
+    "seen": 1793917106.906425,
+    "ast_hash": "6d808a85af49aa5dedb0835fc4ed72fe",
+    "semantic_hash": ""
+  },
+  "webmail/client/src/utils/classification.ts": {
+    "mtime": 1793915984.5638206,
+    "seen": 1793916733.189099,
+    "ast_hash": "b79149b5add59ce41b7e32cd1d413f67",
+    "semantic_hash": ""
+  },
+  "webmail/server/src/routes/followups.ts": {
+    "mtime": 1793916352.6955426,
+    "seen": 1793916733.1891525,
+    "ast_hash": "73a42a97fcdb5190d368775f0ffde3c3",
+    "semantic_hash": ""
+  },
+  "webmail/client/src/utils/tasks.ts": {
+    "mtime": 1794173266.779726,
+    "seen": 1794173930.834678,
+    "ast_hash": "c80b7ae3ce037d1dff03ee7905c96497",
+    "semantic_hash": ""
+  },
+  "webmail/client/src/utils/labels.ts": {
+    "mtime": 1794177514.2856708,
+    "seen": 1794177984.6930466,
+    "ast_hash": "d994ffb023c2b00a6ec119e4688dd3a8",
+    "semantic_hash": ""
+  },
+  "webmail/server/src/routes/snooze.ts": {
+    "mtime": 1794177477.3631308,
+    "seen": 1794177984.6942062,
+    "ast_hash": "90de7a56eb46fd44b84efe130de68947",
+    "semantic_hash": ""
+  },
+  "webmail/server/src/snooze.ts": {
+    "mtime": 1794177402.031368,
+    "seen": 1794177984.6942217,
+    "ast_hash": "7eca21f0f8292d7dc4f233b4543ef73e",
+    "semantic_hash": ""
+  }
+}

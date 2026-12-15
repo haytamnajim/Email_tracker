@@ -284,6 +284,23 @@ export default function MessageReader({
   const [labelBusy, setLabelBusy] = useState<string | null>(null);
   const moveMenuRef = useRef<HTMLDivElement>(null);
   const labelsMenuRef = useRef<HTMLDivElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+
+  const handleIframeLoad = () => {
+    try {
+      const iframe = iframeRef.current;
+      if (iframe?.contentDocument?.body) {
+        const bodyH = iframe.contentDocument.body.scrollHeight || iframe.contentDocument.body.offsetHeight || 0;
+        const htmlH = iframe.contentDocument.documentElement?.scrollHeight || iframe.contentDocument.documentElement?.offsetHeight || 0;
+        const h = Math.max(bodyH, htmlH);
+        if (h > 50) {
+          iframe.style.height = `${h + 24}px`;
+        }
+      }
+    } catch {
+      // ignore
+    }
+  };
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -530,6 +547,9 @@ export default function MessageReader({
     setMeetingTime('');
     setMeetingDuration('60');
     setMeetingTitle(message?.subject ?? '');
+    if (iframeRef.current) {
+      iframeRef.current.style.height = '400px';
+    }
   }, [message?.uid]);
 
   /** Appel IA dès qu'un email est chargé pour détecter s'il contient une réunion */
@@ -679,6 +699,37 @@ export default function MessageReader({
     return buildFrameDocument(message.html, allowRemoteImages, theme);
   }, [message?.html, allowRemoteImages, theme]);
 
+  // Ajuste la hauteur de l'iframe pour afficher tout le contenu sans ascenseur imbriqué
+  useEffect(() => {
+    const iframe = iframeRef.current;
+    if (!iframe) return;
+
+    const adjust = () => {
+      try {
+        if (iframe.contentDocument?.body) {
+          const bodyH = iframe.contentDocument.body.scrollHeight || iframe.contentDocument.body.offsetHeight || 0;
+          const htmlH = iframe.contentDocument.documentElement?.scrollHeight || iframe.contentDocument.documentElement?.offsetHeight || 0;
+          const h = Math.max(bodyH, htmlH);
+          if (h > 50) {
+            iframe.style.height = `${h + 24}px`;
+          }
+        }
+      } catch {
+        // ignore
+      }
+    };
+
+    adjust();
+    const t1 = setTimeout(adjust, 250);
+    const t2 = setTimeout(adjust, 700);
+    const t3 = setTimeout(adjust, 1800);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+    };
+  }, [frameDocument, allowRemoteImages]);
+
   if (loading && !message) return <ReaderSkeleton />;
 
   if (error && !message) {
@@ -769,17 +820,16 @@ export default function MessageReader({
   };
 
   return (
-    <>
-      
+    <div className="flex flex-1 flex-col h-full min-h-0 overflow-hidden bg-white dark:bg-[#141414]">
       {/* ── Barre d'outils supérieure Gmail ── */}
-      <div className="flex h-12 shrink-0 items-center justify-between border-b border-[#e0e2e7] dark:border-[#3c4043] px-3 bg-white dark:bg-[#141414] sticky top-0 z-20">
-        <div className="flex items-center gap-1">
+      <div className="flex h-12 shrink-0 items-center justify-between border-b border-[#e0e2e7] dark:border-[#3c4043] px-3 bg-white dark:bg-[#141414] z-20">
+        <div className="flex items-center gap-1 overflow-x-auto min-w-0">
           {showBackButton && (
             <button
               type="button"
               onClick={onBack}
               title="Retour aux messages"
-              className="flex h-9 w-9 items-center justify-center rounded-full text-[#444746] dark:text-[#c4c7c5] hover:bg-[#f1f3f4] dark:hover:bg-[#282a2c] transition-colors mr-1"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#444746] dark:text-[#c4c7c5] hover:bg-[#f1f3f4] dark:hover:bg-[#282a2c] transition-colors mr-1"
             >
               <ArrowLeft className="h-5 w-5" />
             </button>
@@ -789,7 +839,7 @@ export default function MessageReader({
             type="button"
             onClick={() => onArchive?.(message.uid)}
             title="Archiver (E)"
-            className="flex h-9 w-9 items-center justify-center rounded-full text-[#444746] dark:text-[#c4c7c5] hover:bg-[#f1f3f4] dark:hover:bg-[#282a2c] transition-colors"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#444746] dark:text-[#c4c7c5] hover:bg-[#f1f3f4] dark:hover:bg-[#282a2c] transition-colors"
           >
             <Archive className="h-4 w-4" />
           </button>
@@ -798,7 +848,7 @@ export default function MessageReader({
             type="button"
             onClick={handleMarkSpam}
             title="Signaler comme spam"
-            className="flex h-9 w-9 items-center justify-center rounded-full text-[#444746] dark:text-[#c4c7c5] hover:bg-[#f1f3f4] dark:hover:bg-[#282a2c] transition-colors"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#444746] dark:text-[#c4c7c5] hover:bg-[#f1f3f4] dark:hover:bg-[#282a2c] transition-colors"
           >
             <AlertOctagon className="h-4 w-4" />
           </button>
@@ -807,19 +857,19 @@ export default function MessageReader({
             type="button"
             onClick={() => onDelete?.(message.uid)}
             title="Supprimer (#)"
-            className="flex h-9 w-9 items-center justify-center rounded-full text-[#444746] dark:text-[#c4c7c5] hover:bg-[#f1f3f4] dark:hover:bg-[#282a2c] transition-colors"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#444746] dark:text-[#c4c7c5] hover:bg-[#f1f3f4] dark:hover:bg-[#282a2c] transition-colors"
           >
             <Trash2 className="h-4 w-4" />
           </button>
 
-          <div className="mx-1 h-5 w-[1px] bg-[#e0e2e7] dark:bg-[#3c4043]" />
+          <div className="mx-1 h-5 w-[1px] shrink-0 bg-[#e0e2e7] dark:bg-[#3c4043]" />
 
           <button
             type="button"
             onClick={() => onToggleRead?.(message.uid)}
             disabled={!isRead || !onToggleRead}
             title={isRead ? 'Marquer comme non lu' : 'Message déjà non lu'}
-            className="flex h-9 w-9 items-center justify-center rounded-full text-[#444746] dark:text-[#c4c7c5] hover:bg-[#f1f3f4] dark:hover:bg-[#282a2c] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#444746] dark:text-[#c4c7c5] hover:bg-[#f1f3f4] dark:hover:bg-[#282a2c] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <Mail className="h-4 w-4" />
           </button>
@@ -829,7 +879,7 @@ export default function MessageReader({
             onClick={() => onSnooze?.(message.uid)}
             disabled={!onSnooze}
             title="Mettre en attente jusqu'à demain 08:00"
-            className="flex h-9 w-9 items-center justify-center rounded-full text-[#444746] dark:text-[#c4c7c5] hover:bg-[#f1f3f4] dark:hover:bg-[#282a2c] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#444746] dark:text-[#c4c7c5] hover:bg-[#f1f3f4] dark:hover:bg-[#282a2c] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <Clock className="h-4 w-4" />
           </button>
@@ -838,63 +888,71 @@ export default function MessageReader({
             type="button"
             onClick={handleAddToTasks}
             title="Ajouter aux tâches"
-            className="flex h-9 w-9 items-center justify-center rounded-full text-[#444746] dark:text-[#c4c7c5] hover:bg-[#f1f3f4] dark:hover:bg-[#282a2c] transition-colors"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#444746] dark:text-[#c4c7c5] hover:bg-[#f1f3f4] dark:hover:bg-[#282a2c] transition-colors"
           >
             <CheckSquare className="h-4 w-4" />
           </button>
 
-          <div className="mx-1 h-5 w-[1px] bg-[#e0e2e7] dark:bg-[#3c4043]" />
+          <div className="mx-1 h-5 w-[1px] shrink-0 bg-[#e0e2e7] dark:bg-[#3c4043]" />
 
           <button
             type="button"
-            title="Extraire tâches"
+            title="Extraire tâches avec l'IA"
             onClick={handleExtractTasks}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0b57d0] hover:bg-[#0842a0] text-white px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium transition-colors ${
+              extractTasksOpen
+                ? 'bg-[#d3e3fd] text-[#0b57d0] dark:bg-[#004a77]/50 dark:text-[#a8c7fa]'
+                : 'text-[#0b57d0] dark:text-[#a8c7fa] bg-[#eaf1fb] dark:bg-[#004a77]/25 hover:bg-[#d3e3fd] dark:hover:bg-[#004a77]/40'
+            } disabled:opacity-50 disabled:cursor-not-allowed`}
             disabled={extractTasksLoading}
           >
-            <Bot className="h-4 w-4" />
             {extractTasksLoading ? (
               <Sparkles className="h-3.5 w-3.5 animate-spin" />
             ) : (
-              "Tâches"
+              <Bot className="h-3.5 w-3.5" />
             )}
+            <span className="hidden sm:inline">Tâches</span>
           </button>
-
-          <div className="mx-1 h-5 w-[1px] bg-[#e0e2e7] dark:bg-[#3c4043]" />
 
           <button
             type="button"
-            title="Traduire"
+            title="Traduire avec l'IA"
             onClick={handleTranslate}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#7c3aed] hover:bg-[#6d28d9] text-white px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium transition-colors ${
+              translateOpen
+                ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/50 dark:text-purple-300'
+                : 'text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-950/30 hover:bg-purple-100 dark:hover:bg-purple-900/40'
+            } disabled:opacity-50 disabled:cursor-not-allowed`}
             disabled={translateLoading}
           >
-            <Languages className="h-4 w-4" />
             {translateLoading ? (
               <Sparkles className="h-3.5 w-3.5 animate-spin" />
             ) : (
-              "Traduire"
+              <Languages className="h-3.5 w-3.5" />
             )}
+            <span className="hidden sm:inline">Traduire</span>
           </button>
-
-          <div className="mx-1 h-5 w-[1px] bg-[#e0e2e7] dark:bg-[#3c4043]" />
 
           <button
             type="button"
-            title="Améliorer le texte"
+            title="Améliorer le texte avec l'IA"
             onClick={handleRewrite}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#c0843c] hover:bg-[#a8703f] text-white px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium transition-colors ${
+              rewriteOpen
+                ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300'
+                : 'text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/30 hover:bg-amber-100 dark:hover:bg-amber-900/40'
+            } disabled:opacity-50 disabled:cursor-not-allowed`}
             disabled={rewriteLoading}
           >
-            <Bot className="h-4 w-4" />
             {rewriteLoading ? (
               <Sparkles className="h-3.5 w-3.5 animate-spin" />
             ) : (
-              "Améliorer"
+              <Bot className="h-3.5 w-3.5" />
             )}
+            <span className="hidden sm:inline">Améliorer</span>
           </button>
 
-          <div className="mx-1 h-5 w-[1px] bg-[#e0e2e7] dark:bg-[#3c4043]" />
+          <div className="mx-1 h-5 w-[1px] shrink-0 bg-[#e0e2e7] dark:bg-[#3c4043]" />
 
           <div className="relative" ref={moveMenuRef}>
             <button
@@ -1042,6 +1100,9 @@ export default function MessageReader({
           </button>
         </div>
       </div>
+
+      {/* ── Zone de défilement principale du message ── */}
+      <div className="flex-1 min-h-0 overflow-y-auto bg-white dark:bg-[#141414]">
 
       {/* ── Bandeau Détection de Réunion par IA ── */}
       {(isDetectingMeeting || meetingDetected) && !meetingConfirmed && (
@@ -1608,12 +1669,14 @@ export default function MessageReader({
       )}
 
       {/* ── Corps du message ── */}
-      <div className="flex-1 px-2">
+      <div className="px-2">
         {frameDocument ? (
           <iframe
+            ref={iframeRef}
             title={`Message : ${message.subject || '(sans objet)'}`}
-            sandbox=""
+            sandbox="allow-same-origin"
             srcDoc={frameDocument}
+            onLoad={handleIframeLoad}
             className="min-h-[400px] w-full border-0 rounded-lg"
             style={{ background: 'var(--reader-bg)' }}
           />
@@ -1906,8 +1969,9 @@ export default function MessageReader({
           </div>
         )}
       </div>
+      </div>
 
       <SendFlight phase={sendPhase} />
-    </>
+    </div>
   );
 }

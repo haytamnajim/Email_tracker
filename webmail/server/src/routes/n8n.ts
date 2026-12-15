@@ -5,6 +5,50 @@ import { detectMeetingLocally } from '../meetingDetect.ts';
 
 export const n8nRouter = Router();
 
+/** Erreur normalisée renvoyée par le workflow n8n. */
+class N8nWebhookError extends Error {
+  readonly code?: string;
+  readonly status: number;
+
+  constructor(message: string, status: number, code?: string) {
+    super(message);
+    this.name = 'N8nWebhookError';
+    this.status = status;
+    this.code = code;
+  }
+}
+
+/**
+ * Lit une réponse d'erreur n8n au format `{ success:false, error, code }`
+ * et conserve le message métier plutôt qu'un simple code HTTP.
+ */
+async function readN8nError(response: Awaited<ReturnType<typeof fetch>>): Promise<N8nWebhookError> {
+  let message = `Le webhook n8n a renvoyé l'erreur ${response.status}`;
+  let code: string | undefined;
+
+  try {
+    const contentType = response.headers.get('content-type') || '';
+    if (contentType.includes('application/json')) {
+      const payload = (await response.json()) as { error?: unknown; message?: unknown; code?: unknown };
+      if (typeof payload.error === 'string' && payload.error.trim()) {
+        message = payload.error.trim();
+      } else if (typeof payload.message === 'string' && payload.message.trim()) {
+        message = payload.message.trim();
+      }
+      if (typeof payload.code === 'string' && payload.code.trim()) {
+        code = payload.code.trim();
+      }
+    } else {
+      const text = (await response.text()).trim();
+      if (text && !text.startsWith('<')) message = text.slice(0, 300);
+    }
+  } catch {
+    // Réponse illisible : on garde le message générique.
+  }
+
+  return new N8nWebhookError(message, response.status, code);
+}
+
 interface GenerateReplyPayload {
   webhookUrl?: string;
   message: {
@@ -92,7 +136,7 @@ n8nRouter.post('/generate-reply', async (req: Request, res: Response) => {
     clearTimeout(timeout);
 
     if (!n8nResponse.ok) {
-      throw new Error(`Le webhook n8n a renvoyé une erreur ${n8nResponse.status} ${n8nResponse.statusText}`);
+      throw await readN8nError(n8nResponse);
     }
 
     const contentType = n8nResponse.headers.get('content-type') || '';
@@ -123,10 +167,12 @@ n8nRouter.post('/generate-reply', async (req: Request, res: Response) => {
     // En cas d'erreur de connexion à n8n, renvoyer une réponse de secours utile avec l'erreur
     const senderName = message.from?.name || message.from?.address || 'Bonjour';
     const fallback = generateFallbackReply(senderName, message.subject, tone, instructions);
+    const isWebhookError = err instanceof N8nWebhookError;
 
     res.json({
       success: false,
-      error: `Impossible de contacter le workflow n8n (${errorMessage}).`,
+      error: isWebhookError ? errorMessage : `Impossible de contacter le workflow n8n (${errorMessage}).`,
+      code: err instanceof N8nWebhookError ? err.code : undefined,
       reply: fallback,
       source: 'fallback',
     });
@@ -218,7 +264,7 @@ n8nRouter.post('/summarize', async (req: Request, res: Response) => {
     clearTimeout(timeout);
 
     if (!n8nResponse.ok) {
-      throw new Error(`Le webhook n8n a renvoyé l'erreur ${n8nResponse.status}`);
+      throw await readN8nError(n8nResponse);
     }
 
     const contentType = n8nResponse.headers.get('content-type') || '';
@@ -248,7 +294,8 @@ n8nRouter.post('/summarize', async (req: Request, res: Response) => {
 
     res.json({
       success: false,
-      error: `Erreur webhook (${errorMessage})`,
+      error: err instanceof N8nWebhookError ? errorMessage : `Erreur webhook (${errorMessage})`,
+      code: err instanceof N8nWebhookError ? err.code : undefined,
       summary: fallbackBullets.map((b) => `• ${b}`).join('\n'),
       bullets: fallbackBullets,
       source: 'fallback',
@@ -320,8 +367,7 @@ n8nRouter.post('/send-email', async (req: Request, res: Response) => {
     clearTimeout(timeout);
 
     if (!n8nResponse.ok) {
-      const errorBody = await n8nResponse.text().catch(() => '');
-      throw new Error(`Le webhook n8n a renvoyé l'erreur ${n8nResponse.status} ${n8nResponse.statusText}${errorBody ? ` : ${errorBody.slice(0, 300)}` : ''}`);
+      throw await readN8nError(n8nResponse);
     }
 
     let responseData: any = null;
@@ -347,7 +393,8 @@ n8nRouter.post('/send-email', async (req: Request, res: Response) => {
 
     res.json({
       success: false,
-      error: `Erreur workflow n8n : ${errorMessage}`,
+      error: err instanceof N8nWebhookError ? errorMessage : `Erreur workflow n8n : ${errorMessage}`,
+      code: err instanceof N8nWebhookError ? err.code : undefined,
     });
   }
 });
@@ -596,14 +643,17 @@ Réponds UNIQUEMENT avec ce JSON (pas de markdown) :
     clearTimeout(timeout);
 
     if (!n8nResponse.ok) {
+      const webhookError = await readN8nError(n8nResponse);
       if (n8nResponse.status === 404) {
         // n8n renvoie 404 quand le workflow n'est pas actif : le webhook
         // n'est alors tout simplement pas enregistré.
-        throw new Error(
+        throw new N8nWebhookError(
           "Workflow n8n introuvable (404) : activez-le dans n8n (interrupteur « Active ») et vérifiez que le nœud Webhook est en mode production.",
+          404,
+          webhookError.code,
         );
       }
-      throw new Error(`Le webhook n8n a renvoyé l'erreur ${n8nResponse.status}`);
+      throw webhookError;
     }
 
     const contentType = n8nResponse.headers.get('content-type') || '';
@@ -668,13 +718,18 @@ Réponds UNIQUEMENT avec ce JSON (pas de markdown) :
     // avec l'analyse locale enrichie du créneau détecté.
     const cause = errorMsg.includes('404')
       ? 'n8n : workflow inactif (404)'
-      : 'n8n indisponible';
+      : `n8n : ${errorMsg.slice(0, 90)}`;
 
     const result: DetectMeetingResult = {
       ...detectMeetingLocally(message, cause),
       source: 'fallback',
     };
-    res.json({ success: false, ...result });
+    res.json({
+      success: false,
+      ...result,
+      error: errorMsg,
+      code: err instanceof N8nWebhookError ? err.code : undefined,
+    });
   }
 });
 
@@ -755,7 +810,7 @@ Réponds UNIQUEMENT avec un JSON de ce format (pas de markdown) :
     clearTimeout(timeout);
 
     if (!n8nResponse.ok) {
-      throw new Error(`Le webhook n8n a renvoyé l'erreur ${n8nResponse.status}`);
+      throw await readN8nError(n8nResponse);
     }
 
     const contentType = n8nResponse.headers.get('content-type') || '';
@@ -791,7 +846,13 @@ Réponds UNIQUEMENT avec un JSON de ce format (pas de markdown) :
     const errorMessage = err instanceof Error ? err.message : String(err);
     console.error('[extract-tasks error]', errorMessage);
     const tasks = extractTasksLocally(message);
-    res.json({ success: false, tasks, source: 'fallback', error: errorMessage });
+    res.json({
+      success: false,
+      tasks,
+      source: 'fallback',
+      error: errorMessage,
+      code: err instanceof N8nWebhookError ? err.code : undefined,
+    });
   }
 });
 
@@ -920,7 +981,7 @@ n8nRouter.post('/translate-email', async (req: Request, res: Response) => {
     clearTimeout(timeout);
 
     if (!n8nResponse.ok) {
-      throw new Error(`Le webhook n8n a renvoyé l'erreur ${n8nResponse.status}`);
+      throw await readN8nError(n8nResponse);
     }
 
     const contentType = n8nResponse.headers.get('content-type') || '';
@@ -955,6 +1016,7 @@ n8nRouter.post('/translate-email', async (req: Request, res: Response) => {
       translated: message.subject,
       source: 'fallback',
       error: errorMessage,
+      code: err instanceof N8nWebhookError ? err.code : undefined,
     });
   }
 });
@@ -1014,7 +1076,7 @@ n8nRouter.post('/rewrite-draft', async (req: Request, res: Response) => {
     clearTimeout(timeout);
 
     if (!n8nResponse.ok) {
-      throw new Error(`Le webhook n8n a renvoyé l'erreur ${n8nResponse.status}`);
+      throw await readN8nError(n8nResponse);
     }
 
     const contentType = n8nResponse.headers.get('content-type') || '';
@@ -1051,7 +1113,13 @@ n8nRouter.post('/rewrite-draft', async (req: Request, res: Response) => {
     } else if (tone === 'decline') {
       fallback = `Je vous remercie pour votre message.\\nAprès examen, je ne pourrai pas donner suite pour le moment.`;
     }
-    res.json({ success: false, rewritten: fallback, source: 'fallback', error: errorMessage });
+    res.json({
+      success: false,
+      rewritten: fallback,
+      source: 'fallback',
+      error: errorMessage,
+      code: err instanceof N8nWebhookError ? err.code : undefined,
+    });
   }
 });
 

@@ -130,6 +130,12 @@ Si un webhook n'est pas configuré, le serveur applique un repli local pour la g
 réponse, le résumé, la détection de réunion, l'extraction de tâches et la réécriture. La
 traduction et l'envoi nécessitent en revanche le service configuré.
 
+En cas d'échec d'un agent IA, d'un parseur ou de l'envoi, le workflow répond avec un JSON
+normalisé `{ "success": false, "error": "...", "code": "..." }` et le statut HTTP 500 ;
+le backend relaie ce message et ce code au client. Un événement inconnu reçoit un HTTP 400
+avec la liste `validEvents`. Chaque exécution est aussi journalisée dans la Data Table n8n
+`workflow_logs` (événement, uid, succès, erreur, modèle, durée, identifiant d'exécution).
+
 Les URLs de webhook peuvent aussi être renseignées ponctuellement depuis l'interface
 (paramètres et modales) ; elles sont alors conservées dans le `localStorage` du navigateur.
 
@@ -140,4 +146,6 @@ Les URLs de webhook peuvent aussi être renseignées ponctuellement depuis l'int
   d'application. Les messages d'erreur sont expurgés des identifiants.
 - **Webhook n8n introuvable (404)** : l'instance locale doit être démarrée et le workflow
   actif avant l'appel. Un webhook n8n n'est enregistré qu'après l'activation du workflow.
+- **« Payment required » (402) sur les fonctions IA** : le compte OpenRouter n'a plus de
+  crédits ; rechargez-le ou changez le modèle/credential utilisé par les agents.
 - **Envoi impossible** : vérifiez la configuration SMTP ou le webhook d'envoi n8n.

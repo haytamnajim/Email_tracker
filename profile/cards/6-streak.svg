@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="300" viewBox="0 0 630 300" role="img" aria-label="Streak card  Sample data">
+    <rect width="630" height="300" fill="#FBF3EC" stroke="#EAD3CC" rx="4"/>
+    <g transform="translate(30, 30)">
+      <rect x="0" y="0" width="10" height="34" fill="#9A0B10" />
+      
+      // Highlight longest streak
+      <g fill="#9A0B10">
+        <rect x="260" y="0" width="10" height="30" fill="#9A0B10" /><rect x="270" y="0" width="10" height="30" fill="#9A0B10" /><rect x="280" y="0" width="10" height="30" fill="#9A0B10" /><rect x="290" y="0" width="10" height="30" fill="#9A0B10" /><rect x="300" y="0" width="10" height="30" fill="#9A0B10" />
+      </g>
+    </g>
+    <g transform="translate(30, 240)">
+      <text>Total: 127</text>
+      <text>Current streak: 5 days</text>
+      <text>Longest streak: 12 days</text>
+    </g>
+  </svg>
